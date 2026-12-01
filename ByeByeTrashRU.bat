@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Bye Bye Trash Ultimate
+title Bye Bye Trash Utility
 setlocal enabledelayedexpansion
 
 net session >nul 2>&1
@@ -124,16 +124,18 @@ set "choice="
 set /p choice=" %C_YEL%Выберите номер пункта [1-20], A, R или 0:%C_RST% "
 
 if not defined choice goto bad_input
-set "choice=!choice:"=!"
+for /f "delims=" %%c in ("!choice!") do set "choice=%%~c"
 if not defined choice goto bad_input
 
 if "!choice:~0,1!"=="0" if not "!choice!"=="0" set "choice=!choice:~1!"
 
 if "!choice!"=="0" exit /b
 if /i "!choice!"=="R" goto menu
+if /i "!choice!"=="К" goto menu
 
 set "valid=0"
 if /i "!choice!"=="A" set "valid=A"
+if /i "!choice!"=="А" set "valid=A"
 for /L %%N in (1,1,20) do if "!choice!"=="%%N" set "valid=%%N"
 
 if "!valid!"=="0" goto bad_input
@@ -152,14 +154,14 @@ echo   %C_RED%ВНИМАНИЕ! ПОДТВЕРЖДЕНИЕ БЕЗВОЗВРАТ�
 echo  %C_RED%================================================================================%C_RST%
 echo.
 if /i "!valid!"=="A" (
-    echo   %C_WHT%Вы выбрали:%C_RST% %C_RED%ПОЛНУЮ ОЧИСТКУ ВСЕХ 20 РАЗДЕЛОВ (!s21! ГБ)%C_RST%
+    echo   %C_WHT%Вы выбрали:%C_RST% %C_RED%ПОЛНУЮ ОЧИСТКУ ВСЕХ 20 РАЗДЕЛОВ [!s21! ГБ]%C_RST%
 ) else (
     call set "sel_size=%%s!valid!%%"
-    echo   %C_WHT%Вы выбрали раздел:%C_RST% %C_CYN%Пункт #!valid! (!sel_size! ГБ)%C_RST%
+    echo   %C_WHT%Вы выбрали раздел:%C_RST% %C_CYN%Пункт #!valid! [!sel_size! ГБ]%C_RST%
 )
 echo.
 echo   %C_YEL%Все временные файлы и кэш в выбранном разделе будут полностью удалены.%C_RST%
-echo   %C_GRY%(Личные файлы, сохранения игр, пароли и история браузеров НЕ затрагиваются)%C_RST%
+echo   %C_GRY%Личные файлы, сохранения игр, пароли и история браузеров НЕ затрагиваются.%C_RST%
 echo.
 echo   %C_WHT%Для подтверждения введите точное словосочетание:%C_RST% %C_GRN%%CONFIRM_TEXT%%C_RST%
 echo   %C_GRY%(Для отмены введите что угодно другое или просто нажмите Enter)%C_RST%
@@ -173,7 +175,7 @@ if not defined user_confirm (
     timeout /t 2 >nul
     goto menu
 )
-set "user_confirm=!user_confirm:"=!"
+for /f "delims=" %%c in ("!user_confirm!") do set "user_confirm=%%~c"
 
 if not "!user_confirm!"=="%CONFIRM_TEXT%" (
     echo.
@@ -198,7 +200,7 @@ if /i "!valid!"=="A" (
 echo.
 echo  %C_GRN%================================================================================%C_RST%
 echo   %C_GRN%ГОТОВО! Очистка успешно завершена.%C_RST%
-echo   %C_GRY%Примечание: 1-2% файлов могут остаться, если они прямо сейчас заняты Windows.%C_RST%
+echo   %C_GRY%Примечание: 1-2%% файлов могут остаться, если они прямо сейчас заняты Windows.%C_RST%
 echo  %C_GRN%================================================================================%C_RST%
 echo.
 pause

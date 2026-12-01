@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Bye Bye Trash Ultimate
+title Bye Bye Trash Utility
 setlocal enabledelayedexpansion
 
 net session >nul 2>&1
@@ -124,7 +124,7 @@ set "choice="
 set /p choice=" %C_YEL%Select an option [1-20], A, R or 0:%C_RST% "
 
 if not defined choice goto bad_input
-set "choice=!choice:"=!"
+for /f "delims=" %%c in ("!choice!") do set "choice=%%~c"
 if not defined choice goto bad_input
 
 if "!choice:~0,1!"=="0" if not "!choice!"=="0" set "choice=!choice:~1!"
@@ -152,10 +152,10 @@ echo   %C_RED%WARNING! CONFIRM PERMANENT FILE DELETION%C_RST%
 echo  %C_RED%================================================================================%C_RST%
 echo.
 if /i "!valid!"=="A" (
-    echo   %C_WHT%You selected:%C_RST% %C_RED%FULL CLEANUP OF ALL 20 SECTIONS (!s21! GB)%C_RST%
+    echo   %C_WHT%You selected:%C_RST% %C_RED%FULL CLEANUP OF ALL 20 SECTIONS [!s21! GB]%C_RST%
 ) else (
     call set "sel_size=%%s!valid!%%"
-    echo   %C_WHT%You selected section:%C_RST% %C_CYN%Option #!valid! (!sel_size! GB)%C_RST%
+    echo   %C_WHT%You selected section:%C_RST% %C_CYN%Option #!valid! [!sel_size! GB]%C_RST%
 )
 echo.
 echo   %C_YEL%All temporary files and cache in the selected section will be permanently deleted.%C_RST%
@@ -173,7 +173,7 @@ if not defined user_confirm (
     timeout /t 2 >nul
     goto menu
 )
-set "user_confirm=!user_confirm:"=!"
+for /f "delims=" %%c in ("!user_confirm!") do set "user_confirm=%%~c"
 
 if not "!user_confirm!"=="%CONFIRM_TEXT%" (
     echo.
