@@ -37,5 +37,5 @@ Lightweight, safe, and colorful batch utility for cleaning temporary files, brow
 ---
 ## 📥 Download / Скачать
 
-👉 **[Go to Releases Page / Перейти на страницу релизов (v1.0.0)](https://github.com/slayiz/ByeByeTrash/releases)**
+👉 **[Go to Releases Page / Перейти на страницу релизов (v1.0.1)](https://github.com/slayiz/ByeByeTrash/releases)**
 
